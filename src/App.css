@@ -202,4 +202,13 @@ button.secondary:hover {
   .actions {
     flex-direction: column;
   }
+
+  .code-editor {
+    width: 100%;
+    border: 1px solid #343447;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 16px;
+    background: #1e1e1e;
+  }
 }

@@ -1,6 +1,10 @@
 
 import { useState } from 'react'
 import './App.css'
+import { checkMissingSemicolon } from './utils/debugger.js'
+import { explainCode } from './utils/explainer.js'
+import { optimizeCode } from './utils/optimizer.js'
+import CodeEditor from './components/codeEditor.jsx'
 
 function App() {
   const [language, setLanguage] = useState('C++')
@@ -8,23 +12,50 @@ function App() {
   const [analysis, setAnalysis] = useState(
     'Your code analysis will appear here.'
   )
-  function handleDebug() {
-    if (!code.trim()) {
-      setAnalysis('Please paste some code before debugging.')
-      return
-    }
+
   
-    const lines = code.split('\n').length
-  
+function handleDebug() {
+  if (!code.trim()) {
+    setAnalysis('Please paste some code before debugging.')
+    return
+  }
+
+  if (language !== 'C++') {
     setAnalysis(
-      `Code received successfully!
-  Language: ${language}
-  Total characters: ${code.length}
-  Total lines: ${lines}
-  
-  Input validation passed. AI debugging will be added later.`
+      `The current debugger only supports C++.\n\nSelected language: ${language}\n\nPlease select C++ to use this debugger.`
+    )
+    return
+  }
+
+  const errors = checkMissingSemicolon(code, language)
+  const totalLines = code.split('\n').length
+
+  if (errors.length > 0) {
+    const formattedErrors = errors
+      .map((error, index) =>
+        `Error ${index + 1}\nLine: ${error.line}\nIssue: ${error.message}\nFix: ${error.suggestion}`
+      )
+      .join('\n\n')
+
+    setAnalysis(
+      `Potential issues found:\n\n${formattedErrors}\n\nTotal issues: ${errors.length}`
+    )
+  } else {
+    setAnalysis(
+      `No missing semicolons detected!\n\nLanguage: ${language}\nTotal lines: ${totalLines}`
     )
   }
+}
+
+
+  function handleExplain() {
+    setAnalysis(explainCode(code, language))
+  }
+
+  function handleOptimize() {
+    setAnalysis(optimizeCode(code, language))
+  }
+
   return (
     <div className="app">
       <aside className="sidebar">
@@ -34,6 +65,7 @@ function App() {
           <p className="active">Dashboard</p>
           <p>Code Debugger</p>
           <p>Code Explainer</p>
+          <p>Code Optimizer</p>
           <p>My Projects</p>
         </nav>
 
@@ -48,6 +80,7 @@ function App() {
             <h1>Welcome to CodeSense AI</h1>
             <p>Your intelligent coding assistant</p>
           </div>
+
           <span className="status">● System Ready</span>
         </header>
 
@@ -74,22 +107,23 @@ function App() {
             </select>
           </div>
 
-          <textarea
-            placeholder="Paste or write your code here..."
-            value={code}
-            onChange={(e) => setCode(e.target.value)}
+          <CodeEditor
+            code={code}
+            setCode={setCode}
+            language={language}
           />
 
           <div className="actions">
-          <button onClick={handleDebug}>
+            <button onClick={handleDebug}>
               Debug Code
-          </button>
+            </button>
 
-            <button
-              className="secondary"
-              onClick={() => alert('Code Explainer coming soon!')}
-            >
+            <button className="secondary" onClick={handleExplain}>
               Explain Code
+            </button>
+
+            <button className="secondary" onClick={handleOptimize}>
+              Optimize Code
             </button>
           </div>
         </section>
