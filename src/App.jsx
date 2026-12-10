@@ -4,8 +4,10 @@ import './App.css'
 import { checkMissingSemicolon } from './utils/debugger.js'
 import { explainCode } from './utils/explainer.js'
 import { optimizeCode } from './utils/optimizer.js'
-import CodeEditor from './components/codeEditor.jsx'
 import Sidebar from './components/Sidebar.jsx'
+import Header from './components/Header.jsx'
+import Workspace from './components/Workspace.jsx'
+import Analysis from './components/Analysis.jsx'
 
 function App() {
   const [language, setLanguage] = useState('C++')
@@ -62,14 +64,8 @@ function handleDebug() {
       <Sidebar />
 
       <main className="main-content">
-        <header>
-          <div>
-            <h1>Welcome to CodeSense AI</h1>
-            <p>Your intelligent coding assistant</p>
-          </div>
 
-          <span className="status">● System Ready</span>
-        </header>
+      <Header />
 
         <section className="welcome-card">
           <h2>Code smarter. Debug faster.</h2>
@@ -79,46 +75,16 @@ function handleDebug() {
           </p>
         </section>
 
-        <section className="workspace">
-          <div className="section-heading">
-            <h2>Code Workspace</h2>
-
-            <select
-              value={language}
-              onChange={(e) => setLanguage(e.target.value)}
-            >
-              <option>C++</option>
-              <option>Python</option>
-              <option>Java</option>
-              <option>JavaScript</option>
-            </select>
-          </div>
-
-          <CodeEditor
+        <Workspace
+            language={language}
+            setLanguage={setLanguage}
             code={code}
             setCode={setCode}
-            language={language}
-          />
-
-          <div className="actions">
-            <button onClick={handleDebug}>
-              Debug Code
-            </button>
-
-            <button className="secondary" onClick={handleExplain}>
-              Explain Code
-            </button>
-
-            <button className="secondary" onClick={handleOptimize}>
-              Optimize Code
-            </button>
-          </div>
-        </section>
-
-        <section className="output">
-          <h2>AI Analysis</h2>
-          <p style={{ whiteSpace: 'pre-line' }}>{analysis}</p>
-        </section>
+            onDebug={handleDebug}
+            onExplain={handleExplain}
+            onOptimize={handleOptimize}
+        />
+          <Analysis analysis={analysis} />
       </main>
     </div>
   )
