@@ -1,31 +1,29 @@
-# CodeSense AI 🚀
-
-### Your Coding Assistant for Smarter Debugging
+# CodeSense AI
 
 CodeSense AI is a web-based coding assistant designed to help developers analyze code, identify potential issues, and improve their coding experience.
 
-## ✨ Features
+## Features
 
-- 💻 Interactive code editor interface.
-- 🔍 Code analysis for potential issues.
-- ⚡ Identifies common coding mistakes, including missing semicolons.
-- 🌐 React-based user interface.
-- 🔧 Express.js backend integration.
-- 📌 Language selection and code analysis workflow.
+- Interactive code editor interface.
+- Code analysis to identify potential issues.
+- Detection of common coding mistakes, such as missing semicolons.
+- Language selection for code analysis.
+- React-based user interface.
+- Express.js backend integration.
 
-## 🛠️ Tech Stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
-| React | Frontend |
+| React | Frontend development |
 | JavaScript | Application logic |
 | Node.js | Backend runtime |
 | Express.js | Backend API |
-| CSS | Styling |
-| Vite | Development environment |
-| Git & GitHub | Version control |
+| CSS | User interface styling |
+| Vite | Frontend development environment |
+| Git and GitHub | Version control |
 
-## 📂 Project Structure
+## Project Structure
 
 ```text
 code-sense-ai/
@@ -40,7 +38,7 @@ code-sense-ai/
 └── README.md
 ```
 
-## ⚙️ Getting Started
+## Installation and Setup
 
 ### 1. Clone the repository
 
@@ -48,7 +46,7 @@ code-sense-ai/
 git clone https://github.com/Anshumi2005/code-sense-ai.git
 ```
 
-### 2. Navigate to the project
+### 2. Navigate to the project directory
 
 ```bash
 cd code-sense-ai
@@ -66,26 +64,26 @@ npm install
 npm run dev
 ```
 
-Open the local URL displayed in your terminal.
+Open the local URL provided in the terminal to access the application.
 
-### 5. Backend Setup
+### 5. Start the backend
 
-Navigate to the `server` directory, install its dependencies, and start the Express server using the scripts configured in its package.json.
+Navigate to the server directory, install its dependencies, and run the backend using the configured npm script.
 
-## 🎯 Project Goal
+## Project Objective
 
-The goal of CodeSense AI is to make debugging easier and help developers understand potential coding issues through an intuitive interface.
+The objective of CodeSense AI is to simplify the debugging process by providing developers with an accessible interface for analyzing code and identifying potential programming issues.
 
-## 👩‍💻 Developer
+The project is being developed with a focus on improving code readability, debugging workflows, and developer productivity.
+
+## Developer
 
 **Anshumi Yadav**
 
-B.Tech Computer Science Engineering Student
+B.Tech Computer Science and Engineering Student
 
 [GitHub Profile](https://github.com/Anshumi2005)
 
----
+## Repository
 
-⭐ If you find this project interesting, consider giving it a star!
-
-*Built with curiosity, consistency, and a passion for learning.*
+[CodeSense AI](https://github.com/Anshumi2005/code-sense-ai)
