@@ -12,6 +12,9 @@ import Analysis from './components/Analysis.jsx'
 function App() {
   const [language, setLanguage] = useState('C++')
   const [code, setCode] = useState('')
+  const [backendStatus, setBackendStatus] = useState(
+    'Not connected yet'
+  )
   const [analysis, setAnalysis] = useState(
     'Your code analysis will appear here.'
   )
@@ -50,13 +53,39 @@ function handleDebug() {
   }
 }
 
-
   function handleExplain() {
     setAnalysis(explainCode(code, language))
   }
 
   function handleOptimize() {
     setAnalysis(optimizeCode(code, language))
+  }
+
+  async function testBackend() {
+    try {
+      setBackendStatus('Connecting...')
+  
+      const response = await fetch('/api/test',  {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          message: 'Hello from React!'
+        })
+      })
+  
+      if (!response.ok) {
+        throw new Error('Backend returned an error')
+      }
+      
+      const data = await response.json()
+      
+      setBackendStatus(data.receivedMessage)
+
+    } catch (error) {
+      setBackendStatus('Connection failed: ' + error.message)
+    }
   }
 
   return (
@@ -69,10 +98,17 @@ function handleDebug() {
 
         <section className="welcome-card">
           <h2>Code smarter. Debug faster.</h2>
+
           <p>
             Understand your code, find bugs and improve
             your programming skills with AI.
           </p>
+
+          <button onClick={testBackend}>
+            Test Backend Connection
+          </button>
+
+          <p>Backend: {backendStatus}</p> 
         </section>
 
         <Workspace
