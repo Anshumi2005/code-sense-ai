@@ -1,16 +1,91 @@
-# React + Vite
+# CodeSense AI 🚀
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+### Your Coding Assistant for Smarter Debugging
 
-Currently, two official plugins are available:
+CodeSense AI is a web-based coding assistant designed to help developers analyze code, identify potential issues, and improve their coding experience.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- 💻 Interactive code editor interface.
+- 🔍 Code analysis for potential issues.
+- ⚡ Identifies common coding mistakes, including missing semicolons.
+- 🌐 React-based user interface.
+- 🔧 Express.js backend integration.
+- 📌 Language selection and code analysis workflow.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+| Technology | Purpose |
+|---|---|
+| React | Frontend |
+| JavaScript | Application logic |
+| Node.js | Backend runtime |
+| Express.js | Backend API |
+| CSS | Styling |
+| Vite | Development environment |
+| Git & GitHub | Version control |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 📂 Project Structure
+
+```text
+code-sense-ai/
+├── public/
+├── server/
+├── src/
+│   ├── components/
+│   ├── App.jsx
+│   └── main.jsx
+├── index.html
+├── package.json
+└── README.md
+```
+
+## ⚙️ Getting Started
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/Anshumi2005/code-sense-ai.git
+```
+
+### 2. Navigate to the project
+
+```bash
+cd code-sense-ai
+```
+
+### 3. Install dependencies
+
+```bash
+npm install
+```
+
+### 4. Start the frontend
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed in your terminal.
+
+### 5. Backend Setup
+
+Navigate to the `server` directory, install its dependencies, and start the Express server using the scripts configured in its package.json.
+
+## 🎯 Project Goal
+
+The goal of CodeSense AI is to make debugging easier and help developers understand potential coding issues through an intuitive interface.
+
+## 👩‍💻 Developer
+
+**Anshumi Yadav**
+
+B.Tech Computer Science Engineering Student
+
+[GitHub Profile](https://github.com/Anshumi2005)
+
+---
+
+⭐ If you find this project interesting, consider giving it a star!
+
+*Built with curiosity, consistency, and a passion for learning.*
